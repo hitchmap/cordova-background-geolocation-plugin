@@ -139,11 +139,13 @@ export interface ConfigureOptions {
 
   /**
    * Fastest rate in milliseconds at which your app can handle location updates.
+   * On iOS (RAW provider), locations arriving sooner than this after the
+   * previously delivered one are dropped.
    *
-   * Platform: Android
-   * Provider: ACTIVITY
+   * Platform: Android, iOS
+   * Provider: ACTIVITY (Android), RAW (iOS)
    *
-   * @default 120000
+   * @default 120000 (Android), unset/no throttling (iOS)
    * @see {@link https://bit.ly/1x00RUu|Android docs}
    */
   fastestInterval?: number;

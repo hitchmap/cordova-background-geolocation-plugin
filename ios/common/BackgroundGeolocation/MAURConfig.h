@@ -25,6 +25,7 @@ enum {
 @property NSNumber *_debug;
 @property NSString *activityType;
 @property NSNumber *activitiesInterval;
+@property NSNumber *fastestInterval;
 @property NSNumber *_stopOnTerminate;
 @property NSString *url;
 @property NSString *syncUrl;
@@ -62,6 +63,7 @@ enum {
 - (BOOL) hasLocationProvider;
 - (BOOL) hasTemplate;
 - (BOOL) hasActivitiesInterval;
+- (BOOL) hasFastestInterval;
 - (BOOL) isDebugging;
 - (BOOL) stopOnTerminate;
 - (BOOL) saveBatteryOnBackground;

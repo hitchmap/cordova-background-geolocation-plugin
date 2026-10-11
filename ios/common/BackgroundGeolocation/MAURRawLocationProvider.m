@@ -18,6 +18,7 @@ static NSString * const Domain = @"com.marianhello";
 
     BOOL isStarted;
     MAURLocationManager *locationManager;
+    NSDate *lastDeliveredAt;
     
     MAURConfig *_config;
 }
@@ -57,6 +58,7 @@ static NSString * const Domain = @"com.marianhello";
 
     if (!isStarted) {
         [locationManager stopMonitoringSignificantLocationChanges];
+        lastDeliveredAt = nil;
         isStarted = [locationManager start:outError];
     }
 
@@ -94,7 +96,16 @@ static NSString * const Domain = @"com.marianhello";
 
 - (void) onLocationsChanged:(NSArray*)locations
 {
+    NSTimeInterval fastestInterval = [_config hasFastestInterval] ? _config.fastestInterval.doubleValue / 1000.0 : 0; // seconds
+
     for (CLLocation *location in locations) {
+        if (fastestInterval > 0 && lastDeliveredAt != nil
+            && [location.timestamp timeIntervalSinceDate:lastDeliveredAt] < fastestInterval) {
+            DDLogDebug(@"%@ skipping location (fastestInterval=%@ms)", TAG, _config.fastestInterval);
+            continue;
+        }
+        lastDeliveredAt = location.timestamp;
+
         MAURLocation *bgloc = [MAURLocation fromCLLocation:location];
         [self.delegate onLocationChanged:bgloc];
     }

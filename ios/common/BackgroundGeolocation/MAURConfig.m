@@ -12,7 +12,7 @@
 
 @implementation MAURConfig 
 
-@synthesize stationaryRadius, distanceFilter, desiredAccuracy, _debug, activityType, activitiesInterval, _stopOnTerminate, url, syncUrl, syncThreshold, syncEnabled, httpHeaders, _saveBatteryOnBackground, maxLocations, _pauseLocationUpdates, locationProvider, _template;
+@synthesize stationaryRadius, distanceFilter, desiredAccuracy, _debug, activityType, activitiesInterval, fastestInterval, _stopOnTerminate, url, syncUrl, syncThreshold, syncEnabled, httpHeaders, _saveBatteryOnBackground, maxLocations, _pauseLocationUpdates, locationProvider, _template;
 
 -(instancetype) initWithDefaults {
     self = [super init];
@@ -60,6 +60,9 @@
     }
     if (isNull(config[@"activitiesInterval"])) {
         instance.activitiesInterval = config[@"activitiesInterval"];
+    }
+    if (isNotNull(config[@"fastestInterval"])) {
+        instance.fastestInterval = config[@"fastestInterval"];
     }
     if (isNotNull(config[@"stopOnTerminate"])) {
         instance._stopOnTerminate = config[@"stopOnTerminate"];
@@ -128,6 +131,9 @@
     if ([newConfig hasActivitiesInterval]) {
         merger.activitiesInterval = newConfig.activitiesInterval;
     }
+    if ([newConfig hasFastestInterval]) {
+        merger.fastestInterval = newConfig.fastestInterval;
+    }
     if ([newConfig hasStopOnTerminate]) {
         merger._stopOnTerminate = newConfig._stopOnTerminate;
     }
@@ -175,6 +181,7 @@
         copy._debug = _debug;
         copy.activityType = activityType;
         copy.activitiesInterval = activitiesInterval;
+        copy.fastestInterval = fastestInterval;
         copy._stopOnTerminate = _stopOnTerminate;
         copy.url = url;
         copy.syncUrl = syncUrl;
@@ -219,6 +226,11 @@
 - (BOOL) hasActivitiesInterval
 {
     return activitiesInterval != nil;
+}
+
+- (BOOL) hasFastestInterval
+{
+    return fastestInterval != nil;
 }
 
 - (BOOL) hasStopOnTerminate
@@ -476,6 +488,7 @@
  
     if ([self hasActivityType]) [dict setObject:self.activityType forKey:@"activityType"];
     if ([self hasActivitiesInterval]) [dict setObject:self.activitiesInterval forKey:@"activitiesInterval"];
+    if ([self hasFastestInterval]) [dict setObject:self.fastestInterval forKey:@"fastestInterval"];
     if ([self hasUrl]) [dict setObject:self.url forKey:@"url"];
     if ([self hasSyncUrl]) [dict setObject:self.syncUrl forKey:@"syncUrl"];
     if ([self hasHttpHeaders]) [dict setObject:self.httpHeaders forKey:@"httpHeaders"];
@@ -497,7 +510,7 @@
 
 - (NSString *) description
 {
-    return [NSString stringWithFormat:@"Config: distanceFilter=%@ stationaryRadius=%@ desiredAccuracy=%@ activityType=%@ activitiesInterval=%@ isDebugging=%@ stopOnTerminate=%@ url=%@ syncThreshold=%@ maxLocations=%@ httpHeaders=%@ pauseLocationUpdates=%@ saveBatteryOnBackground=%@ locationProvider=%@ postTemplate=%@", self.distanceFilter, self.stationaryRadius, self.desiredAccuracy, self.activityType, self.activitiesInterval, self._debug, self._stopOnTerminate, self.url, self.syncThreshold, self.maxLocations, self.httpHeaders, self._pauseLocationUpdates, self._saveBatteryOnBackground, self.locationProvider, self._template];
+    return [NSString stringWithFormat:@"Config: distanceFilter=%@ stationaryRadius=%@ desiredAccuracy=%@ activityType=%@ activitiesInterval=%@ fastestInterval=%@ isDebugging=%@ stopOnTerminate=%@ url=%@ syncThreshold=%@ maxLocations=%@ httpHeaders=%@ pauseLocationUpdates=%@ saveBatteryOnBackground=%@ locationProvider=%@ postTemplate=%@", self.distanceFilter, self.stationaryRadius, self.desiredAccuracy, self.activityType, self.activitiesInterval, self.fastestInterval, self._debug, self._stopOnTerminate, self.url, self.syncThreshold, self.maxLocations, self.httpHeaders, self._pauseLocationUpdates, self._saveBatteryOnBackground, self.locationProvider, self._template];
 
 }
 
